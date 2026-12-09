@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POST // BLOG ALEXCTEXEIRA</title>
+  <link rel="stylesheet" href="https://alexctexeira.com.mx/style.css" />
+  <style>
+    .single-post-head-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 1.6rem;
+    }
+    .single-post-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .single-post-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 7.5vw, 4.6rem);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+    }
+    .single-post-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .single-back-link {
+      color: var(--olive-intro);
+    }
+    .single-back-link:hover {
+      color: var(--olive-accent);
+    }
+    .single-author-label {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .single-media-band {
+      width: 100%;
+      background-color: #C8CFD4;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      min-height: 220px;
+    }
+    .single-media-band img {
+      max-width: 920px;
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+    .single-media-placeholder {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #141713;
+      text-align: center;
+    }
+
+    .single-body-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.2rem 1.5rem 4.5rem;
+    }
+    .single-post-body {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: var(--text-main);
+    }
+    .single-post-body p {
+      margin-bottom: 1.25rem;
+      white-space: pre-line;
+    }
+    .single-inline-img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      display: block;
+      margin: 1.5rem 0;
+      border: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="single-post-head-wrap">
+    <span id="post-date" class="single-post-date">DD - MM - 20AA</span>
+    <h1 id="post-title" class="single-post-title">CARGANDO...</h1>
+    <div class="single-post-meta-bar">
+      <a href="index.html" class="single-back-link">REGRESAR A BLOG</a>
+      <span id="post-author" class="single-author-label">POR ALEX C. TEXEIRA</span>
+    </div>
+  </header>
+
+  <div id="post-media" class="single-media-band">
+    <span class="single-media-placeholder">IMÁGEN (O IMÁGENES)</span>
+  </div>
+
+  <main class="single-body-wrap" style="padding-top: 2.2rem;">
+    <div id="post-body" class="single-post-body">
+      <p style="color: var(--text-muted);">CUERPO...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© ALEX C. TEXEIRA</span>
+    <a href="https://alexctexeira.com.mx/aviso-privacidad.html">Aviso de Privacidad</a>
+    <span>Web Desing: (PICNEAS)</span>
+  </footer>
+
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatMockupDate(ts) {
+      if (!ts) return "DD - MM - 20AA";
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yy = String(d.getFullYear()).slice(-2);
+      return `${dd} - ${mm} - 20${yy}`;
+    }
+
+    function renderContent(content, inlineImages) {
+      const imgs = Array.isArray(inlineImages) ? inlineImages : [];
+      const blocks = String(content || "").split(/\n+/);
+      return blocks.map(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return "";
+        const match = trimmed.match(/^\[IMG:(\d+)\]$/i);
+        if (match) {
+          const idx = parseInt(match[1], 10) - 1;
+          if (imgs[idx]) {
+            return `<img src="${imgs[idx]}" alt="" class="single-inline-img" />`;
+          }
+          return "";
+        }
+        return `<p>${escapeHtml(trimmed)}</p>`;
+      }).join("");
+    }
+
+    async function loadSinglePost() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const titleEl = document.getElementById("post-title");
+      const dateEl = document.getElementById("post-date");
+      const authorEl = document.getElementById("post-author");
+      const mediaEl = document.getElementById("post-media");
+      const bodyEl = document.getElementById("post-body");
+
+      if (!id) {
+        titleEl.textContent = "ENTRADA NO ENCONTRADA";
+        bodyEl.innerHTML = `<p style="color: var(--text-muted);">Falta el parámetro de entrada.</p>`;
+        return;
+      }
+
+      try {
+        const snap = await getDoc(doc(db, "posts", id));
+        if (!snap.exists()) {
+          titleEl.textContent = "NO EXISTE";
+          bodyEl.innerHTML = `<p style="color: var(--text-muted);">Esta publicación no existe o fue eliminada.</p>`;
+          return;
+        }
+
+        const post = snap.data();
+        document.title = `${post.title || "POST"} // BLOG ALEXCTEXEIRA`;
+        titleEl.textContent = post.title || "SIN TÍTULO";
+        dateEl.textContent = formatMockupDate(post.createdAt);
+        if (post.author) authorEl.textContent = `POR ${String(post.author).toUpperCase()}`;
+
+        const gallery = Array.isArray(post.images) && post.images.length
+          ? post.images.filter(Boolean)
+          : (post.image ? [post.image] : []);
+
+        if (gallery.length) {
+          mediaEl.innerHTML = gallery.map(src => `<img src="${src}" alt="${escapeHtml(post.title)}" />`).join("");
+        } else {
+          mediaEl.innerHTML = `<span class="single-media-placeholder">IMÁGEN (O IMÁGENES)</span>`;
+        }
+
+        const textSource = post.content || post.description || "";
+        bodyEl.innerHTML = textSource
+          ? renderContent(textSource, post.inlineImages)
+          : `<p style="color: var(--text-muted);">Sin contenido.</p>`;
+      } catch (err) {
+        console.error("Error cargando post:", err);
+        titleEl.textContent = "ERROR AL CARGAR";
+        bodyEl.innerHTML = `<p style="color: #ff6b6b;">No se pudo cargar la publicación.</p>`;
+      }
+    }
+
+    loadSinglePost();
+  </script>
+</body>
+</html>
