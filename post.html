@@ -50,10 +50,12 @@
       font-weight: 600;
     }
 
-    /* Banda estática con flechitas para recorrer imágenes */
+    /* Banda en verde olivo oscuro pegándole al negro */
     .single-media-band {
       width: 100%;
-      background-color: #C8CFD4;
+      background-color: #171C13;
+      border-top: 1px solid rgba(122, 140, 98, 0.22);
+      border-bottom: 1px solid rgba(122, 140, 98, 0.22);
       padding: 1.5rem;
       display: flex;
       align-items: center;
@@ -82,7 +84,7 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background-color: rgba(14, 15, 13, 0.82);
+      background-color: rgba(14, 15, 13, 0.86);
       color: var(--text-main);
       border: 1px solid var(--olive-accent);
       width: 38px;
@@ -110,8 +112,9 @@
       position: absolute;
       bottom: 10px;
       right: 12px;
-      background-color: rgba(14, 15, 13, 0.82);
-      color: var(--text-main);
+      background-color: rgba(14, 15, 13, 0.86);
+      color: var(--olive-accent);
+      border: 1px solid rgba(122, 140, 98, 0.35);
       font-family: var(--font-mono);
       font-size: 0.68rem;
       letter-spacing: 0.08em;
@@ -123,7 +126,7 @@
       font-size: clamp(1rem, 2.5vw, 1.4rem);
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #141713;
+      color: var(--olive-accent);
       text-align: center;
     }
 
@@ -150,8 +153,8 @@
       align-items: center;
       justify-content: center;
       margin: 1.5rem auto;
-      background-color: #161814;
-      border: 1px solid var(--border-color);
+      background-color: #171C13;
+      border: 1px solid rgba(122, 140, 98, 0.22);
       overflow: hidden;
     }
     .single-inline-frame img {
