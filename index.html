@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOG // ALEXCTEXEIRA</title>
+  <link rel="stylesheet" href="https://alexctexeira.com.mx/style.css" />
+  <style>
+    .blog-page-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+    }
+    .blog-hero-head {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+    .blog-main-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 9vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+    .blog-top-link {
+      display: inline-block;
+      margin-top: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive-intro);
+    }
+    .blog-top-link:hover {
+      color: var(--olive-accent);
+    }
+
+    /* Carrusel de imágenes de los posts (solo visual, sin acciones) */
+    .blog-carousel-band {
+      width: 100%;
+      height: clamp(190px, 28vw, 290px);
+      background-color: #C8CFD4;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 3rem;
+    }
+    .blog-carousel-track {
+      display: flex;
+      height: 100%;
+      width: max-content;
+      animation: blogMarquee 36s linear infinite;
+      pointer-events: none;
+      user-select: none;
+    }
+    .blog-carousel-slide {
+      flex: 0 0 auto;
+      width: clamp(220px, 30vw, 340px);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid rgba(14, 15, 13, 0.18);
+    }
+    .blog-carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .blog-carousel-empty {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-family: var(--font-display);
+      font-size: clamp(0.85rem, 2vw, 1.25rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #141713;
+    }
+    @keyframes blogMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .blog-posts-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-post-row {
+      display: grid;
+      grid-template-columns: minmax(175px, 250px) 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.4rem 0;
+      border-bottom: 1.5px solid var(--text-main);
+    }
+    .blog-post-left {
+      position: relative;
+      padding-right: 1.3rem;
+    }
+    .blog-post-left::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      right: 0;
+      width: 4px;
+      background-image: radial-gradient(circle, #D8B4C8 1.6px, transparent 1.8px);
+      background-size: 4px 8px;
+      background-repeat: repeat-y;
+    }
+    .blog-post-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+    .blog-post-date {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      display: block;
+    }
+    .blog-post-desc {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-leer-alt {
+      background-color: var(--olive-btn);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.34rem 1.2rem;
+      border-radius: 2px;
+      border: 1px solid var(--olive-btn);
+      white-space: nowrap;
+    }
+    .btn-leer-alt:hover {
+      background-color: var(--text-main);
+      color: var(--olive-btn);
+      border-color: var(--text-main);
+    }
+
+    .blog-pager {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 2.2rem;
+      padding-top: 1rem;
+      border-top: 1.5px solid var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--olive-intro);
+      user-select: none;
+    }
+    .blog-pager button {
+      background: transparent;
+      border: none;
+      color: var(--olive-intro);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      padding: 0.2rem 0.3rem;
+    }
+    .blog-pager button:hover:not(:disabled) {
+      color: var(--olive-accent);
+    }
+    .blog-pager button:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    @media (max-width: 700px) {
+      .blog-post-row {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      .blog-post-left {
+        padding-right: 0;
+        padding-bottom: 0.7rem;
+      }
+      .blog-post-left::after {
+        display: none;
+      }
+      .btn-leer,
+      .btn-leer-alt {
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blog-page-wrap">
+    <header class="blog-hero-head">
+      <h1 class="blog-main-title">BLOG</h1>
+      <a href="https://alexctexeira.com.mx/index.html" class="blog-top-link">IR A INICIO</a>
+    </header>
+  </div>
+
+  <!-- CARRUSEL DE IMÁGENES DE LOS POSTS (SOLO IMÁGENES, SIN ACCIÓN) -->
+  <div id="blog-carousel" class="blog-carousel-band" aria-hidden="true">
+    <div id="blog-carousel-content" class="blog-carousel-empty">
+      CARRUSEL DE LAS IMÁGENES DE LOS POSTS... SOLO IMÁGENES, NO HACEN NADA
+    </div>
+  </div>
+
+  <div class="blog-page-wrap" style="padding-top: 0;">
+    <div id="blog-posts-container" class="blog-posts-list">
+      <p style="color: var(--text-muted); font-size: 0.82rem;">Cargando publicaciones...</p>
+    </div>
+
+    <nav id="blog-pager" class="blog-pager" style="display: none;">
+      <button type="button" id="b-prev">&lt;&lt; ANTERIOR</button>
+      <span>-</span>
+      <span id="b-info">PÁGINA 1 DE 1</span>
+      <span>-</span>
+      <button type="button" id="b-next">SIGUIENTE &gt;&gt;</button>
+    </nav>
+  </div>
+
+  <footer class="site-footer">
+    <span>© ALEX C. TEXEIRA</span>
+    <a href="https://alexctexeira.com.mx/aviso-privacidad.html">Aviso de Privacidad</a>
+    <span>Web Desing: (PICNEAS)</span>
+  </footer>
+
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const POSTS_PER_PAGE = 6;
+    let allPosts = [];
+    let currentPage = 1;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatMockupDate(ts) {
+      if (!ts) return "DD - MM - 20AA";
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yy = String(d.getFullYear()).slice(-2);
+      return `${dd} - ${mm} - 20${yy}`;
+    }
+
+    function collectPostImages(posts) {
+      const list = [];
+      posts.forEach(p => {
+        if (Array.isArray(p.images) && p.images.length) {
+          p.images.forEach(src => { if (src) list.push(src); });
+        } else if (p.image) {
+          list.push(p.image);
+        }
+        if (Array.isArray(p.inlineImages) && p.inlineImages.length) {
+          p.inlineImages.forEach(src => { if (src) list.push(src); });
+        }
+      });
+      return list;
+    }
+
+    function renderCarousel(posts) {
+      const band = document.getElementById("blog-carousel");
+      const imgs = collectPostImages(posts);
+      if (!imgs.length) {
+        band.innerHTML = `<div class="blog-carousel-empty">CARRUSEL DE LAS IMÁGENES DE LOS POSTS... SOLO IMÁGENES, NO HACEN NADA</div>`;
+        return;
+      }
+      const slides = imgs.map(src => `<div class="blog-carousel-slide"><img src="${src}" alt="" /></div>`).join("");
+      band.innerHTML = `<div class="blog-carousel-track">${slides}${slides}</div>`;
+    }
+
+    function renderPostsPage() {
+      const container = document.getElementById("blog-posts-container");
+      const pager = document.getElementById("blog-pager");
+      const info = document.getElementById("b-info");
+      const prevBtn = document.getElementById("b-prev");
+      const nextBtn = document.getElementById("b-next");
+
+      if (!allPosts.length) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.82rem;">Aún no hay publicaciones.</p>`;
+        pager.style.display = "none";
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * POSTS_PER_PAGE;
+      const slice = allPosts.slice(start, start + POSTS_PER_PAGE);
+
+      container.innerHTML = slice.map((post, idx) => {
+        const btnClass = idx % 2 === 1 ? "btn-leer-alt" : "btn-leer";
+        return `
+          <article class="blog-post-row">
+            <div class="blog-post-left">
+              <h2 class="blog-post-title">${escapeHtml(post.title)}</h2>
+              <span class="blog-post-date">${formatMockupDate(post.createdAt)}</span>
+            </div>
+            <p class="blog-post-desc">${escapeHtml(post.description || post.content || "")}</p>
+            <a href="post.html?id=${encodeURIComponent(post.id)}" class="${btnClass}">leer</a>
+          </article>
+        `;
+      }).join("");
+
+      if (totalPages > 1) {
+        pager.style.display = "flex";
+        info.textContent = `PÁGINA ${currentPage} DE ${totalPages}`;
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= totalPages;
+      } else {
+        pager.style.display = "none";
+      }
+    }
+
+    document.getElementById("b-prev").addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderPostsPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("b-next").addEventListener("click", () => {
+      const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderPostsPage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    async function initBlog() {
+      try {
+        const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+        const snap = await getDocs(q);
+        allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderCarousel(allPosts);
+        renderPostsPage();
+      } catch (err) {
+        console.error("Error cargando blog:", err);
+        document.getElementById("blog-posts-container").innerHTML = `<p style="color: #ff6b6b; font-size: 0.82rem;">Error al cargar las publicaciones.</p>`;
+      }
+    }
+
+    initBlog();
+  </script>
+</body>
+</html>
