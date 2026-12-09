@@ -9,14 +9,14 @@
     .single-post-head-wrap {
       max-width: 960px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 1.6rem;
+      padding: 2.5rem 1.5rem 1.3rem;
     }
     .single-post-date {
       font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.08em;
       color: var(--text-main);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.55rem;
       display: block;
     }
     .single-post-title {
@@ -26,7 +26,7 @@
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text-main);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.3rem;
     }
     .single-post-meta-bar {
       display: flex;
@@ -50,23 +50,73 @@
       font-weight: 600;
     }
 
+    /* Banda estática con flechitas para recorrer imágenes */
     .single-media-band {
       width: 100%;
       background-color: #C8CFD4;
       padding: 1.5rem;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1.2rem;
-      min-height: 220px;
+      position: relative;
     }
-    .single-media-band img {
-      max-width: 920px;
+    .static-gallery-box {
+      position: relative;
       width: 100%;
-      max-height: 520px;
-      object-fit: cover;
+      max-width: 780px;
+      height: clamp(270px, 44vw, 430px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .static-gallery-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       display: block;
+    }
+    .gallery-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(14, 15, 13, 0.82);
+      color: var(--text-main);
+      border: 1px solid var(--olive-accent);
+      width: 38px;
+      height: 38px;
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .gallery-arrow-btn:hover {
+      background-color: var(--text-main);
+      color: var(--olive-btn);
+    }
+    .gallery-arrow-prev {
+      left: 10px;
+    }
+    .gallery-arrow-next {
+      right: 10px;
+    }
+    .gallery-counter-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background-color: rgba(14, 15, 13, 0.82);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 2px;
     }
     .single-media-placeholder {
       font-family: var(--font-display);
@@ -92,13 +142,25 @@
       margin-bottom: 1.25rem;
       white-space: pre-line;
     }
-    .single-inline-img {
+    .single-inline-frame {
       width: 100%;
-      max-height: 480px;
-      object-fit: cover;
-      display: block;
-      margin: 1.5rem 0;
+      max-width: 780px;
+      height: clamp(240px, 40vw, 400px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1.5rem auto;
+      background-color: #161814;
       border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+    .single-inline-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
     }
   </style>
 </head>
@@ -133,6 +195,9 @@
     import { db } from "./firebase-config.js";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    let galleryPhotos = [];
+    let galleryIdx = 0;
+
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -150,6 +215,38 @@
       return `${dd} - ${mm} - 20${yy}`;
     }
 
+    function renderGalleryBox(postTitle) {
+      const mediaEl = document.getElementById("post-media");
+      if (!galleryPhotos.length) {
+        mediaEl.innerHTML = `<span class="single-media-placeholder">IMÁGEN (O IMÁGENES)</span>`;
+        return;
+      }
+      const hasMany = galleryPhotos.length > 1;
+      mediaEl.innerHTML = `
+        <div class="static-gallery-box">
+          <img id="gallery-active-img" src="${galleryPhotos[galleryIdx]}" alt="${escapeHtml(postTitle)}" />
+          ${hasMany ? `
+            <button type="button" id="g-prev" class="gallery-arrow-btn gallery-arrow-prev" aria-label="Imagen anterior">&lt;</button>
+            <button type="button" id="g-next" class="gallery-arrow-btn gallery-arrow-next" aria-label="Imagen siguiente">&gt;</button>
+            <span id="g-counter" class="gallery-counter-badge">${galleryIdx + 1} / ${galleryPhotos.length}</span>
+          ` : ""}
+        </div>
+      `;
+
+      if (hasMany) {
+        document.getElementById("g-prev").addEventListener("click", () => {
+          galleryIdx = (galleryIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
+          document.getElementById("gallery-active-img").src = galleryPhotos[galleryIdx];
+          document.getElementById("g-counter").textContent = `${galleryIdx + 1} / ${galleryPhotos.length}`;
+        });
+        document.getElementById("g-next").addEventListener("click", () => {
+          galleryIdx = (galleryIdx + 1) % galleryPhotos.length;
+          document.getElementById("gallery-active-img").src = galleryPhotos[galleryIdx];
+          document.getElementById("g-counter").textContent = `${galleryIdx + 1} / ${galleryPhotos.length}`;
+        });
+      }
+    }
+
     function renderContent(content, inlineImages) {
       const imgs = Array.isArray(inlineImages) ? inlineImages : [];
       const blocks = String(content || "").split(/\n+/);
@@ -160,7 +257,7 @@
         if (match) {
           const idx = parseInt(match[1], 10) - 1;
           if (imgs[idx]) {
-            return `<img src="${imgs[idx]}" alt="" class="single-inline-img" />`;
+            return `<div class="single-inline-frame"><img src="${imgs[idx]}" alt="" /></div>`;
           }
           return "";
         }
@@ -174,7 +271,6 @@
       const titleEl = document.getElementById("post-title");
       const dateEl = document.getElementById("post-date");
       const authorEl = document.getElementById("post-author");
-      const mediaEl = document.getElementById("post-media");
       const bodyEl = document.getElementById("post-body");
 
       if (!id) {
@@ -197,15 +293,11 @@
         dateEl.textContent = formatMockupDate(post.createdAt);
         if (post.author) authorEl.textContent = `POR ${String(post.author).toUpperCase()}`;
 
-        const gallery = Array.isArray(post.images) && post.images.length
+        galleryPhotos = Array.isArray(post.images) && post.images.length
           ? post.images.filter(Boolean)
           : (post.image ? [post.image] : []);
-
-        if (gallery.length) {
-          mediaEl.innerHTML = gallery.map(src => `<img src="${src}" alt="${escapeHtml(post.title)}" />`).join("");
-        } else {
-          mediaEl.innerHTML = `<span class="single-media-placeholder">IMÁGEN (O IMÁGENES)</span>`;
-        }
+        galleryIdx = 0;
+        renderGalleryBox(post.title);
 
         const textSource = post.content || post.description || "";
         bodyEl.innerHTML = textSource
