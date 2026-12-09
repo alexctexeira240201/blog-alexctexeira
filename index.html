@@ -6,26 +6,23 @@
   <title>BLOG // ALEXCTEXEIRA</title>
   <link rel="stylesheet" href="https://alexctexeira.com.mx/style.css" />
   <style>
-    .blog-page-wrap {
+    .blog-header-compact {
       max-width: 960px;
       margin: 0 auto;
-      padding: 3.5rem 1.5rem 4rem;
-    }
-    .blog-hero-head {
+      padding: 2.2rem 1.5rem 1.2rem;
       text-align: center;
-      margin-bottom: 2.2rem;
     }
     .blog-main-title {
       font-family: var(--font-display);
-      font-size: clamp(3rem, 9vw, 5.4rem);
-      line-height: 0.95;
+      font-size: clamp(3rem, 9vw, 5.2rem);
+      line-height: 0.94;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text-main);
     }
     .blog-top-link {
       display: inline-block;
-      margin-top: 0.55rem;
+      margin-top: 0.45rem;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       letter-spacing: 0.14em;
@@ -36,33 +33,30 @@
       color: var(--olive-accent);
     }
 
-    /* Carrusel de imágenes de los posts (solo visual, sin acciones) */
+    /* Carrusel más lento y un poco más alto, sin clics */
     .blog-carousel-band {
       width: 100%;
-      height: clamp(190px, 28vw, 290px);
+      height: clamp(240px, 34vw, 370px);
       background-color: #C8CFD4;
       border-top: 1px solid var(--border-color);
       border-bottom: 1px solid var(--border-color);
       overflow: hidden;
       position: relative;
-      margin-bottom: 3rem;
+      margin-bottom: 2.2rem;
     }
     .blog-carousel-track {
       display: flex;
       height: 100%;
       width: max-content;
-      animation: blogMarquee 36s linear infinite;
+      animation: blogMarqueeSlow 85s linear infinite;
       pointer-events: none;
       user-select: none;
     }
     .blog-carousel-slide {
       flex: 0 0 auto;
-      width: clamp(220px, 30vw, 340px);
+      width: clamp(250px, 34vw, 390px);
       height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-right: 1px solid rgba(14, 15, 13, 0.18);
+      border-right: 1px solid rgba(14, 15, 13, 0.16);
     }
     .blog-carousel-slide img {
       width: 100%;
@@ -79,31 +73,36 @@
       text-align: center;
       padding: 1rem;
       font-family: var(--font-display);
-      font-size: clamp(0.85rem, 2vw, 1.25rem);
+      font-size: clamp(0.9rem, 2vw, 1.3rem);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #141713;
     }
-    @keyframes blogMarquee {
+    @keyframes blogMarqueeSlow {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
+    .blog-list-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
     .blog-posts-list {
       display: flex;
       flex-direction: column;
     }
     .blog-post-row {
       display: grid;
-      grid-template-columns: minmax(175px, 250px) 1fr auto;
+      grid-template-columns: minmax(190px, 270px) 1fr auto;
       gap: 1.5rem;
       align-items: center;
-      padding: 1.4rem 0;
+      padding: 1.35rem 0;
       border-bottom: 1.5px solid var(--text-main);
     }
     .blog-post-left {
       position: relative;
-      padding-right: 1.3rem;
+      padding-right: 1.35rem;
     }
     .blog-post-left::after {
       content: "";
@@ -118,12 +117,16 @@
     }
     .blog-post-title {
       font-family: var(--font-display);
-      font-size: clamp(1.2rem, 2vw, 1.55rem);
-      line-height: 1.05;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      line-height: 1.02;
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--text-main);
       margin-bottom: 0.35rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .blog-post-date {
       font-family: var(--font-mono);
@@ -143,21 +146,24 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .btn-leer-alt {
-      background-color: var(--olive-btn);
-      color: var(--text-main);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.34rem 1.2rem;
-      border-radius: 2px;
-      border: 1px solid var(--olive-btn);
-      white-space: nowrap;
-    }
-    .btn-leer-alt:hover {
+
+    /* Todos los botones "leer" blancos con texto verde; hover verde con texto blanco */
+    .btn-leer-blog {
       background-color: var(--text-main);
       color: var(--olive-btn);
-      border-color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.42rem 1.45rem;
+      border-radius: 2px;
+      border: 1px solid var(--text-main);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn-leer-blog:hover {
+      background-color: var(--olive-btn);
+      color: var(--text-main);
+      border-color: var(--olive-btn);
     }
 
     .blog-pager {
@@ -194,6 +200,9 @@
     }
 
     @media (max-width: 700px) {
+      .blog-header-compact {
+        padding: 1.8rem 1rem 1rem;
+      }
       .blog-post-row {
         grid-template-columns: 1fr;
         gap: 0.85rem;
@@ -205,8 +214,7 @@
       .blog-post-left::after {
         display: none;
       }
-      .btn-leer,
-      .btn-leer-alt {
+      .btn-leer-blog {
         justify-self: start;
       }
     }
@@ -214,21 +222,19 @@
 </head>
 <body>
 
-  <div class="blog-page-wrap">
-    <header class="blog-hero-head">
-      <h1 class="blog-main-title">BLOG</h1>
-      <a href="https://alexctexeira.com.mx/index.html" class="blog-top-link">IR A INICIO</a>
-    </header>
-  </div>
+  <header class="blog-header-compact">
+    <h1 class="blog-main-title">BLOG</h1>
+    <a href="https://alexctexeira.com.mx/index.html" class="blog-top-link">IR A INICIO</a>
+  </header>
 
   <!-- CARRUSEL DE IMÁGENES DE LOS POSTS (SOLO IMÁGENES, SIN ACCIÓN) -->
   <div id="blog-carousel" class="blog-carousel-band" aria-hidden="true">
-    <div id="blog-carousel-content" class="blog-carousel-empty">
+    <div class="blog-carousel-empty">
       CARRUSEL DE LAS IMÁGENES DE LOS POSTS... SOLO IMÁGENES, NO HACEN NADA
     </div>
   </div>
 
-  <div class="blog-page-wrap" style="padding-top: 0;">
+  <div class="blog-list-wrap">
     <div id="blog-posts-container" class="blog-posts-list">
       <p style="color: var(--text-muted); font-size: 0.82rem;">Cargando publicaciones...</p>
     </div>
@@ -318,19 +324,16 @@
       const start = (currentPage - 1) * POSTS_PER_PAGE;
       const slice = allPosts.slice(start, start + POSTS_PER_PAGE);
 
-      container.innerHTML = slice.map((post, idx) => {
-        const btnClass = idx % 2 === 1 ? "btn-leer-alt" : "btn-leer";
-        return `
-          <article class="blog-post-row">
-            <div class="blog-post-left">
-              <h2 class="blog-post-title">${escapeHtml(post.title)}</h2>
-              <span class="blog-post-date">${formatMockupDate(post.createdAt)}</span>
-            </div>
-            <p class="blog-post-desc">${escapeHtml(post.description || post.content || "")}</p>
-            <a href="post.html?id=${encodeURIComponent(post.id)}" class="${btnClass}">leer</a>
-          </article>
-        `;
-      }).join("");
+      container.innerHTML = slice.map(post => `
+        <article class="blog-post-row">
+          <div class="blog-post-left">
+            <h2 class="blog-post-title">${escapeHtml(post.title)}</h2>
+            <span class="blog-post-date">${formatMockupDate(post.createdAt)}</span>
+          </div>
+          <p class="blog-post-desc">${escapeHtml(post.description || post.content || "")}</p>
+          <a href="post.html?id=${encodeURIComponent(post.id)}" class="btn-leer-blog">leer</a>
+        </article>
+      `).join("");
 
       if (totalPages > 1) {
         pager.style.display = "flex";
