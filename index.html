@@ -3,145 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BLOG // ALEXCTEXEIRA</title>
-  <meta name="description" content="ALEXCTEXEIRA BLOG" />
+  <title>BITÁCORA // ALEXCTEXEIRA</title>
+  <meta name="description" content="Bitácora y Notas — Alex C. Texeira" />
   <link rel="icon" type="image/png" href="./favicon-alex.png" />
   <link rel="apple-touch-icon" href="./favicon-alex.png" />
   <link rel="stylesheet" href="https://alexctexeira.com.mx/style.css" />
   <style>
-    .blog-header-compact {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2.2rem 1.5rem 1.2rem;
-      text-align: center;
-    }
-    .blog-main-title {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 9vw, 5.2rem);
-      line-height: 0.94;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-    .blog-top-link {
-      display: inline-block;
-      margin-top: 0.45rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--olive-intro);
-    }
-    .blog-top-link:hover {
-      color: var(--olive-accent);
+    /* =========================================
+       HERO BITÁCORA (CARRUSEL PASIVO + NUBES)
+    ========================================= */
+    .bitacora-hero {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: var(--olive-intro);
     }
 
-    /* Carrusel más lento y un poco más alto, sin clics */
-    .blog-carousel-band {
+    .bitacora-slides-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .bitacora-slide {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      height: clamp(240px, 34vw, 370px);
-      background-color: #C8CFD4;
-      border-top: 1px solid var(--border-color);
-      border-bottom: 1px solid var(--border-color);
-      overflow: hidden;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 2.6s ease-in-out, transform 9s ease-out;
+      will-change: opacity, transform;
+    }
+
+    .bitacora-slide.active {
+      opacity: 1;
+      transform: scale(1.01);
+    }
+
+    .bitacora-title-stack {
       position: relative;
-      margin-bottom: 2.2rem;
-    }
-    .blog-carousel-track {
-      display: flex;
-      height: 100%;
-      width: max-content;
-      animation: blogMarqueeSlow 85s linear infinite;
-      pointer-events: none;
+      z-index: 3;
+      text-align: center;
+      text-transform: uppercase;
       user-select: none;
+      margin-top: -12vh;
+      padding: 0 1rem;
+      will-change: transform, opacity;
     }
-    .blog-carousel-slide {
-      flex: 0 0 auto;
-      width: clamp(250px, 34vw, 390px);
-      height: 100%;
-      border-right: 1px solid rgba(14, 15, 13, 0.16);
+
+    .bitacora-title-main {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 900;
+      font-size: clamp(3.4rem, 11.5vw, 9.2rem);
+      line-height: 0.92;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
     }
-    .blog-carousel-slide img {
+
+    .bitacora-title-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-weight: 900;
+      font-size: clamp(1.15rem, 3.3vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      margin-top: 0.35rem;
+    }
+
+    /* =========================================
+       DESTACADOS (MÁXIMO 3 — MOCKUP 2)
+    ========================================= */
+    .featured-heading {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive-intro);
+      margin-bottom: 1.4rem;
+    }
+
+    .featured-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .featured-item {
+      display: grid;
+      grid-template-columns: 125px minmax(200px, 260px) 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.55rem 0;
+      border-bottom: 4px solid var(--text-main);
+    }
+
+    .featured-thumb {
+      width: 125px;
+      height: 125px;
+      background-color: #C8CFD4;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .featured-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .blog-carousel-empty {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 1rem;
-      font-family: var(--font-display);
-      font-size: clamp(0.9rem, 2vw, 1.3rem);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #141713;
-    }
-    @keyframes blogMarqueeSlow {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
 
-    .blog-list-wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-    }
-    .blog-posts-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .blog-post-row {
-      display: grid;
-      grid-template-columns: minmax(190px, 270px) 1fr auto;
-      gap: 1.5rem;
-      align-items: center;
-      padding: 1.35rem 0;
-      border-bottom: 1.5px solid var(--text-main);
-    }
-    .blog-post-left {
+    .featured-left {
       position: relative;
       padding-right: 1.35rem;
     }
-    .blog-post-left::after {
+
+    .featured-left::after {
       content: "";
       position: absolute;
       top: 2px;
       bottom: 2px;
       right: 0;
-      width: 4px;
-      background-image: radial-gradient(circle, #D8B4C8 1.6px, transparent 1.8px);
-      background-size: 4px 8px;
+      width: 6px;
+      background-image: radial-gradient(circle, var(--pink-dots) 2.3px, transparent 2.5px);
+      background-size: 6px 11px;
       background-repeat: repeat-y;
     }
-    .blog-post-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-      line-height: 1.02;
-      letter-spacing: 0.02em;
+
+    .featured-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
       text-transform: uppercase;
       color: var(--text-main);
       margin-bottom: 0.35rem;
+    }
+
+    .featured-date {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .featured-desc {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-main);
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .blog-post-date {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.08em;
+
+    /* =========================================
+       ARCHIVO GENERAL (POPPINS BOLD + REGULAR)
+    ========================================= */
+    .archive-item {
+      display: grid;
+      grid-template-columns: minmax(200px, 260px) 1fr auto;
+      gap: 1.6rem;
+      align-items: center;
+      padding: 1.45rem 0;
+      border-bottom: 4px solid var(--text-main);
+    }
+
+    .archive-left {
+      position: relative;
+      padding-right: 1.4rem;
+    }
+
+    .archive-left::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      right: 0;
+      width: 6px;
+      background-image: radial-gradient(circle, var(--pink-dots) 2.3px, transparent 2.5px);
+      background-size: 6px 11px;
+      background-repeat: repeat-y;
+    }
+
+    .archive-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.05rem, 1.7vw, 1.28rem);
+      font-weight: 700;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+
+    .archive-date {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       color: var(--text-muted);
       display: block;
     }
-    .blog-post-desc {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      line-height: 1.45;
+
+    .archive-desc {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 400;
+      line-height: 1.55;
       color: var(--text-main);
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -150,74 +232,78 @@
       text-overflow: ellipsis;
     }
 
-    /* Todos los botones "leer" blancos con texto verde; hover verde con texto blanco */
-    .btn-leer-blog {
-      background-color: var(--text-main);
-      color: var(--olive-btn);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.42rem 1.45rem;
-      border-radius: 2px;
-      border: 1px solid var(--text-main);
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .btn-leer-blog:hover {
-      background-color: var(--olive-btn);
-      color: var(--text-main);
-      border-color: var(--olive-btn);
-    }
-
+    /* Paginador del blog (6 por página) */
     .blog-pager {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
       margin-top: 2.2rem;
-      padding-top: 1rem;
-      border-top: 1.5px solid var(--text-main);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       color: var(--olive-intro);
       user-select: none;
     }
+
     .blog-pager button {
       background: transparent;
       border: none;
       color: var(--olive-intro);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
       cursor: pointer;
-      padding: 0.2rem 0.3rem;
+      padding: 0.25rem 0.4rem;
+      transition: color 0.2s ease;
     }
+
     .blog-pager button:hover:not(:disabled) {
       color: var(--olive-accent);
     }
+
     .blog-pager button:disabled {
       opacity: 0.28;
       cursor: default;
     }
 
-    @media (max-width: 700px) {
-      .blog-header-compact {
-        padding: 1.8rem 1rem 1rem;
+    @media (max-width: 780px) {
+      .featured-item {
+        grid-template-columns: 95px 1fr;
+        gap: 1rem;
       }
-      .blog-post-row {
+      .featured-thumb {
+        width: 95px;
+        height: 95px;
+      }
+      .featured-left {
+        padding-right: 0;
+      }
+      .featured-left::after {
+        display: none;
+      }
+      .featured-desc,
+      .featured-item .btn-leer {
+        grid-column: 1 / -1;
+      }
+      .featured-item .btn-leer {
+        justify-self: start;
+      }
+      .archive-item {
         grid-template-columns: 1fr;
         gap: 0.85rem;
       }
-      .blog-post-left {
+      .archive-left {
         padding-right: 0;
-        padding-bottom: 0.7rem;
+        padding-bottom: 0.3rem;
       }
-      .blog-post-left::after {
+      .archive-left::after {
         display: none;
       }
-      .btn-leer-blog {
+      .archive-item .btn-leer {
         justify-self: start;
       }
     }
@@ -225,45 +311,108 @@
 </head>
 <body>
 
-  <header class="blog-header-compact">
-    <h1 class="blog-main-title">BLOG</h1>
-    <a href="https://alexctexeira.com.mx/index.html" class="blog-top-link">IR A INICIO</a>
-  </header>
-
-  <!-- CARRUSEL DE IMÁGENES DE LOS POSTS (SOLO IMÁGENES, SIN ACCIÓN) -->
-  <div id="blog-carousel" class="blog-carousel-band" aria-hidden="true">
-    <div class="blog-carousel-empty">
-      CARRUSEL DE LAS IMÁGENES DE LOS POSTS... SOLO IMÁGENES, NO HACEN NADA
+  <!-- NAVEGACIÓN FLOTANTE -->
+  <nav id="top-nav" class="top-nav visible">
+    <a href="https://alexctexeira.com.mx/index.html" class="nav-brand">ALEXCTEXEIRA</a>
+    <div class="nav-links">
+      <a href="https://alexctexeira.com.mx/index.html">INICIO</a>
+      <a href="#destacados">DESTACADOS</a>
+      <a href="#publicaciones" class="active">BITÁCORA</a>
     </div>
+  </nav>
+
+  <!-- HERO AMBIENTAL (CARRUSEL PASIVO CON FILTRO VERDE + TÍTULO BITÁCORA) -->
+  <div id="hero-layers" class="bitacora-hero">
+    <div id="bitacora-slides" class="bitacora-slides-wrap"></div>
+    <div class="hero-vignette"></div>
+    <h1 id="hero-title" class="bitacora-title-stack">
+      <span class="bitacora-title-main">BITÁCORA</span>
+      <span class="bitacora-title-sub">NOTAS // ALEXCTEXEIRA</span>
+    </h1>
+    <span id="scroll-hint" class="scroll-hint">SCROLL ↓</span>
   </div>
 
-  <div class="blog-list-wrap">
-    <div id="blog-posts-container" class="blog-posts-list">
-      <p style="color: var(--text-muted); font-size: 0.82rem;">Cargando publicaciones...</p>
+  <!-- CONTENIDO QUE SUBE CON LAS NUBES PEGADAS ARRIBA -->
+  <div class="content-sheet">
+    <div id="clouds-cap" class="sheet-clouds-cap" style="display: none;">
+      <img id="hero-clouds" src="" alt="" />
     </div>
+    <div id="fallback-fade" class="sheet-fallback-fade"></div>
 
-    <nav id="blog-pager" class="blog-pager" style="display: none;">
-      <button type="button" id="b-prev">&lt;&lt; ANTERIOR</button>
-      <span>-</span>
-      <span id="b-info">PÁGINA 1 DE 1</span>
-      <span>-</span>
-      <button type="button" id="b-next">SIGUIENTE &gt;&gt;</button>
-    </nav>
+    <div class="sheet-dark-body">
+      <main>
+
+        <!-- 1. POSTS DESTACADOS (MÁXIMO 3) -->
+        <section id="destacados" class="section-block" style="display: none;">
+          <h2 class="featured-heading">DESTACADO</h2>
+          <div id="featured-container" class="featured-list"></div>
+        </section>
+
+        <!-- 2. TODAS LAS PUBLICACIONES (MÁXIMO 6 POR PÁGINA) -->
+        <section id="publicaciones" class="section-block">
+          <h2 class="mockup-heading">Publicaciones</h2>
+          <div id="blog-posts-container" class="pub-list">
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Cargando publicaciones...</p>
+          </div>
+
+          <nav id="blog-pager" class="blog-pager" style="display: none;">
+            <button type="button" id="b-prev">&lt;&lt; ANTERIOR</button>
+            <span>-</span>
+            <span id="b-info">PÁGINA 1 DE 1</span>
+            <span>-</span>
+            <button type="button" id="b-next">SIGUIENTE &gt;&gt;</button>
+          </nav>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <span>© ALEX C. TEXEIRA</span>
+        <a href="https://alexctexeira.com.mx/aviso-privacidad.html">Aviso de Privacidad</a>
+        <span>Web Design: @alexctexeira</span>
+      </footer>
+    </div>
   </div>
-
-  <footer class="site-footer">
-    <span>© ALEX C. TEXEIRA</span>
-    <a href="https://alexctexeira.com.mx/aviso-privacidad.html">Aviso de Privacidad</a>
-    <span>Web Desing: (PICNEAS)</span>
-  </footer>
 
   <script type="module">
     import { db } from "./firebase-config.js";
-    import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { collection, getDocs, query, orderBy, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const POSTS_PER_PAGE = 6;
+    const MAX_FEATURED = 3;
     let allPosts = [];
+    let archivePosts = [];
     let currentPage = 1;
+    let carouselTimer = null;
+
+    const nav = document.getElementById("top-nav");
+    const slidesWrap = document.getElementById("bitacora-slides");
+    const heroTitle = document.getElementById("hero-title");
+    const cloudsCap = document.getElementById("clouds-cap");
+    const cloudsImg = document.getElementById("hero-clouds");
+    const fallbackFade = document.getElementById("fallback-fade");
+    const scrollHint = document.getElementById("scroll-hint");
+
+    function updateNavScrollBg() {
+      nav.classList.toggle("scrolled", window.scrollY > 10);
+    }
+
+    function updateHeroParallax() {
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      if (y > vh * 1.5) return;
+
+      scrollHint.style.opacity = y > 40 ? "0" : "0.75";
+      slidesWrap.style.transform = `translate3d(0, ${y * 0.08}px, 0)`;
+      heroTitle.style.transform = `translate3d(0, ${y * 0.28}px, 0)`;
+      heroTitle.style.opacity = `${Math.max(1 - y / (vh * 1.05), 0)}`;
+    }
+
+    window.addEventListener("scroll", () => {
+      updateNavScrollBg();
+      requestAnimationFrame(updateHeroParallax);
+    }, { passive: true });
+    updateNavScrollBg();
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -282,59 +431,191 @@
       return `${dd} - ${mm} - 20${yy}`;
     }
 
-    function collectPostImages(posts) {
-      const list = [];
-      posts.forEach(p => {
-        if (Array.isArray(p.images) && p.images.length) {
-          p.images.forEach(src => { if (src) list.push(src); });
-        } else if (p.image) {
-          list.push(p.image);
-        }
-        if (Array.isArray(p.inlineImages) && p.inlineImages.length) {
-          p.inlineImages.forEach(src => { if (src) list.push(src); });
-        }
+    // =========================================
+    // FILTRO GRANULADO VERDE AUTOMÁTICO (IDÉNTICO AL HERO)
+    // =========================================
+    function applyGreenGrainToSrc(src, maxWidth = 900) {
+      return new Promise((resolve) => {
+        if (!src) return resolve("");
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const scale = Math.min(1, maxWidth / img.width);
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const data = imgData.data;
+
+            const cDark = [14, 15, 13];
+            const cMid = [63, 74, 51];
+            const cLight = [184, 199, 163];
+
+            for (let i = 0; i < data.length; i += 4) {
+              let lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+              lum = Math.min(1, Math.max(0, (lum - 0.5) * 1.18 + 0.5));
+
+              const grain = (Math.random() - 0.5) * 0.14;
+              const t = Math.min(1, Math.max(0, lum + grain));
+
+              let r, g, b;
+              if (t < 0.5) {
+                const k = t / 0.5;
+                r = cDark[0] + (cMid[0] - cDark[0]) * k;
+                g = cDark[1] + (cMid[1] - cDark[1]) * k;
+                b = cDark[2] + (cMid[2] - cDark[2]) * k;
+              } else {
+                const k = (t - 0.5) / 0.5;
+                r = cMid[0] + (cLight[0] - cMid[0]) * k;
+                g = cMid[1] + (cLight[1] - cMid[1]) * k;
+                b = cMid[2] + (cLight[2] - cMid[2]) * k;
+              }
+
+              data[i] = r;
+              data[i + 1] = g;
+              data[i + 2] = b;
+            }
+
+            ctx.putImageData(imgData, 0, 0);
+            resolve(canvas.toDataURL("image/webp", 0.78));
+          } catch (e) {
+            resolve(src);
+          }
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
       });
-      return list;
     }
 
-    function renderCarousel(posts) {
-      const band = document.getElementById("blog-carousel");
-      const imgs = collectPostImages(posts);
-      if (!imgs.length) {
-        band.innerHTML = `<div class="blog-carousel-empty">CARRUSEL DE LAS IMÁGENES DE LOS POSTS... SOLO IMÁGENES, NO HACEN NADA</div>`;
-        return;
+    function getPostMainImage(post) {
+      if (Array.isArray(post.images) && post.images[0]) return post.images[0];
+      if (post.image) return post.image;
+      return "";
+    }
+
+    // =========================================
+    // NUBES DEL HERO PRINCIPAL
+    // =========================================
+    async function loadClouds() {
+      try {
+        const heroSnap = await getDoc(doc(db, "settings", "hero"));
+        if (heroSnap.exists() && heroSnap.data().cloudsUrl) {
+          cloudsImg.src = heroSnap.data().cloudsUrl;
+          cloudsCap.style.display = "block";
+          fallbackFade.style.display = "none";
+        }
+      } catch (err) {
+        console.error("Error cargando nubes:", err);
       }
-      const slides = imgs.map(src => `<div class="blog-carousel-slide"><img src="${src}" alt="" /></div>`).join("");
-      band.innerHTML = `<div class="blog-carousel-track">${slides}${slides}</div>`;
     }
 
-    function renderPostsPage() {
+    // =========================================
+    // CARRUSEL AMBIENTAL LENTO DE FOTOS DE POSTS
+    // =========================================
+    async function initAmbientCarousel(posts) {
+      const rawCovers = posts.map(getPostMainImage).filter(Boolean);
+      if (!rawCovers.length) return;
+
+      const filteredCovers = await Promise.all(
+        rawCovers.map(src => applyGreenGrainToSrc(src, 960))
+      );
+
+      slidesWrap.innerHTML = filteredCovers.map((src, idx) => `
+        <img src="${src}" alt="" class="bitacora-slide ${idx === 0 ? "active" : ""}" />
+      `).join("");
+
+      const slides = slidesWrap.querySelectorAll(".bitacora-slide");
+      if (slides.length <= 1) return;
+
+      let activeIdx = 0;
+      if (carouselTimer) clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        slides[activeIdx].classList.remove("active");
+        activeIdx = (activeIdx + 1) % slides.length;
+        slides[activeIdx].classList.add("active");
+      }, 6500);
+    }
+
+    // =========================================
+    // DESTACADOS (MÁXIMO 3 — ULTRAGRUESA Y NEGRITAS)
+    // =========================================
+    async function renderFeatured(posts) {
+      const section = document.getElementById("destacados");
+      const container = document.getElementById("featured-container");
+
+      let featured = posts.filter(p => p.featured === true).slice(0, MAX_FEATURED);
+      if (!featured.length) {
+        featured = posts.filter(p => !!getPostMainImage(p)).slice(0, 2);
+      }
+
+      if (!featured.length) {
+        section.style.display = "none";
+        return [];
+      }
+
+      section.style.display = "block";
+
+      const itemsWithFilteredImg = await Promise.all(
+        featured.map(async post => {
+          const rawImg = getPostMainImage(post);
+          const greenImg = rawImg ? await applyGreenGrainToSrc(rawImg, 400) : "";
+          return { ...post, greenImg };
+        })
+      );
+
+      container.innerHTML = itemsWithFilteredImg.map(post => `
+        <article class="featured-item">
+          <div class="featured-thumb">
+            ${post.greenImg ? `<img src="${post.greenImg}" alt="${escapeHtml(post.title)}" />` : ""}
+          </div>
+          <div class="featured-left">
+            <h3 class="featured-title">${escapeHtml(post.title)}</h3>
+            <span class="featured-date">${formatMockupDate(post.createdAt)}</span>
+          </div>
+          <p class="featured-desc">${escapeHtml(post.description || post.content || "")}</p>
+          <a href="post.html?id=${encodeURIComponent(post.id)}" class="btn-leer">leer</a>
+        </article>
+      `).join("");
+
+      return featured.map(f => f.id);
+    }
+
+    // =========================================
+    // ARCHIVO GENERAL (MÁXIMO 6 POR PÁGINA — BOLD + REGULAR)
+    // =========================================
+    function renderArchivePage() {
       const container = document.getElementById("blog-posts-container");
       const pager = document.getElementById("blog-pager");
       const info = document.getElementById("b-info");
       const prevBtn = document.getElementById("b-prev");
       const nextBtn = document.getElementById("b-next");
 
-      if (!allPosts.length) {
-        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.82rem;">Aún no hay publicaciones.</p>`;
+      if (!archivePosts.length) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">No hay más publicaciones por ahora.</p>`;
         pager.style.display = "none";
         return;
       }
 
-      const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
+      const totalPages = Math.max(1, Math.ceil(archivePosts.length / POSTS_PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
 
       const start = (currentPage - 1) * POSTS_PER_PAGE;
-      const slice = allPosts.slice(start, start + POSTS_PER_PAGE);
+      const slice = archivePosts.slice(start, start + POSTS_PER_PAGE);
 
       container.innerHTML = slice.map(post => `
-        <article class="blog-post-row">
-          <div class="blog-post-left">
-            <h2 class="blog-post-title">${escapeHtml(post.title)}</h2>
-            <span class="blog-post-date">${formatMockupDate(post.createdAt)}</span>
+        <article class="archive-item">
+          <div class="archive-left">
+            <h3 class="archive-title">${escapeHtml(post.title)}</h3>
+            <span class="archive-date">${formatMockupDate(post.createdAt)}</span>
           </div>
-          <p class="blog-post-desc">${escapeHtml(post.description || post.content || "")}</p>
-          <a href="post.html?id=${encodeURIComponent(post.id)}" class="btn-leer-blog">leer</a>
+          <p class="archive-desc">${escapeHtml(post.description || post.content || "")}</p>
+          <a href="post.html?id=${encodeURIComponent(post.id)}" class="btn-leer">leer</a>
         </article>
       `).join("");
 
@@ -351,34 +632,43 @@
     document.getElementById("b-prev").addEventListener("click", () => {
       if (currentPage > 1) {
         currentPage--;
-        renderPostsPage();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderArchivePage();
+        document.getElementById("publicaciones").scrollIntoView({ behavior: "smooth" });
       }
     });
 
     document.getElementById("b-next").addEventListener("click", () => {
-      const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
+      const totalPages = Math.ceil(archivePosts.length / POSTS_PER_PAGE);
       if (currentPage < totalPages) {
         currentPage++;
-        renderPostsPage();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderArchivePage();
+        document.getElementById("publicaciones").scrollIntoView({ behavior: "smooth" });
       }
     });
 
-    async function initBlog() {
+    async function initBitacora() {
+      loadClouds();
       try {
         const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
         const snap = await getDocs(q);
         allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderCarousel(allPosts);
-        renderPostsPage();
+
+        if (!allPosts.length) {
+          document.getElementById("blog-posts-container").innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">Aún no hay publicaciones.</p>`;
+          return;
+        }
+
+        initAmbientCarousel(allPosts);
+        const featuredIds = await renderFeatured(allPosts);
+        archivePosts = allPosts.filter(p => !featuredIds.includes(p.id));
+        renderArchivePage();
       } catch (err) {
-        console.error("Error cargando blog:", err);
-        document.getElementById("blog-posts-container").innerHTML = `<p style="color: #ff6b6b; font-size: 0.82rem;">Error al cargar las publicaciones.</p>`;
+        console.error("Error cargando bitácora:", err);
+        document.getElementById("blog-posts-container").innerHTML = `<p style="color: #ff6b6b; font-size: 0.85rem;">Error al cargar las publicaciones.</p>`;
       }
     }
 
-    initBlog();
+    initBitacora();
   </script>
 </body>
 </html>
